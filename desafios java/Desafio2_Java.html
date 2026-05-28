@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desafio 2 - Lista API</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: #111827;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+      color: white;
+    }
+
+    .container {
+      background: #1f2937;
+      padding: 30px;
+      border-radius: 20px;
+      width: 400px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    img {
+      width: 200px;
+      margin: 20px auto;
+    }
+
+    button {
+      background: #f59e0b;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #d97706;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="text-3xl font-bold mb-4">LISTA DE POKÉMONS</h1>
+
+    <button onclick="buscarPokemon()">
+      Próximo Pokémon
+    </button>
+
+    <div id="resultado" class="mt-5"></div>
+  </div>
+
+  <script>
+    const pokemons = [
+      'pikachu',
+      'charizard',
+      'bulbasaur',
+      'squirtle',
+      'eevee'
+    ];
+
+    let indice = 0;
+
+    async function buscarPokemon() {
+      try {
+        const nomePokemon = pokemons[indice];
+
+        const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${nomePokemon}`);
+        const dados = await resposta.json();
+
+        document.getElementById('resultado').innerHTML = `
+          <img src="${dados.sprites.front_default}" alt="Pokemon">
+          <h2 class="text-2xl font-bold">${dados.name.toUpperCase()}</h2>
+          <p><strong>Altura:</strong> ${dados.height}</p>
+          <p><strong>Peso:</strong> ${dados.weight}</p>
+          <p><strong>Tipo:</strong> ${dados.types[0].type.name}</p>
+        `;
+
+        indice++;
+
+        if (indice >= pokemons.length) {
+          indice = 0;
+        }
+
+      } catch (erro) {
+        document.getElementById('resultado').innerHTML = `
+          <p>Erro ao buscar dados da API.</p>
+        `;
+
+        console.error(erro);
+      }
+    }
+  </script>
+
+</body>
+</html>

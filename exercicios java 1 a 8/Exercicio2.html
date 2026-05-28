@@ -1,0 +1,111 @@
+EXERCÍCIO 2 — CALCULADORA DE IMC
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exercício 2</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    font-family:Arial;
+}
+
+.card{
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    width:350px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+    color:black;
+}
+
+button{
+    background:#10b981;
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.resultado{
+    margin-top:20px;
+    background:#334155;
+    padding:15px;
+    border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1 class="text-3xl font-bold mb-4">
+Calculadora IMC
+</h1>
+
+<input type="number" id="peso" placeholder="Peso">
+
+<input type="number" id="altura" placeholder="Altura">
+
+<button onclick="calcularIMC()">
+Calcular IMC
+</button>
+
+<div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+
+function calcularIMC(){
+
+    const peso = Number(document.getElementById('peso').value);
+    const altura = Number(document.getElementById('altura').value);
+
+    const imc = peso / (altura * altura);
+
+    let classificacao = '';
+
+    if(imc < 18.5){
+        classificacao = 'Magreza';
+    }
+    else if(imc <= 24.9){
+        classificacao = 'Normal';
+    }
+    else if(imc <= 29.9){
+        classificacao = 'Sobrepeso';
+    }
+    else{
+        classificacao = 'Obesidade';
+    }
+
+    document.getElementById('resultado').innerHTML = `
+        <p>IMC: ${imc.toFixed(2)}</p>
+        <p>Classificação: ${classificacao}</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>

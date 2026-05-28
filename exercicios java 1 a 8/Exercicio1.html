@@ -1,0 +1,99 @@
+EXERCÍCIO 1 — SISTEMA DE CAIXA DE MERCADO
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exercício 1</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    font-family:Arial;
+}
+
+.card{
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    width:350px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+    color:black;
+}
+
+button{
+    background:#f59e0b;
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.resultado{
+    margin-top:20px;
+    background:#334155;
+    padding:15px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1 class="text-3xl font-bold mb-4">
+Sistema de Caixa
+</h1>
+
+<input type="number" id="valor1" placeholder="Primeiro valor">
+
+<input type="number" id="valor2" placeholder="Segundo valor">
+
+<button onclick="calcular()">
+Calcular
+</button>
+
+<div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+
+function calcular(){
+
+    const n1 = Number(document.getElementById('valor1').value);
+    const n2 = Number(document.getElementById('valor2').value);
+
+    const soma = n1 + n2;
+    const sub = n1 - n2;
+    const mult = n1 * n2;
+    const div = n1 / n2;
+
+    document.getElementById('resultado').innerHTML = `
+        <p>Soma: ${soma}</p>
+        <p>Subtração: ${sub}</p>
+        <p>Multiplicação: ${mult}</p>
+        <p>Divisão: ${div}</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>

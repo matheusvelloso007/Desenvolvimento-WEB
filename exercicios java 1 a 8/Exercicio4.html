@@ -1,0 +1,106 @@
+EXERCÍCIO 4 — CAIXA ELETRÔNICO INTELIGENTE
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exercício 4</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    font-family:Arial;
+}
+
+.card{
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    width:350px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+    color:black;
+}
+
+button{
+    background:#3b82f6;
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.resultado{
+    margin-top:20px;
+    background:#334155;
+    padding:15px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1 class="text-3xl font-bold mb-4">
+Caixa Eletrônico
+</h1>
+
+<input type="number" id="valor" placeholder="Valor do saque">
+
+<button onclick="sacar()">
+Sacar
+</button>
+
+<div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+
+function sacar(){
+
+    let valor = Number(document.getElementById('valor').value);
+
+    let notas100 = Math.floor(valor / 100);
+    valor %= 100;
+
+    let notas50 = Math.floor(valor / 50);
+    valor %= 50;
+
+    let notas20 = Math.floor(valor / 20);
+    valor %= 20;
+
+    let notas10 = Math.floor(valor / 10);
+    valor %= 10;
+
+    let notas5 = Math.floor(valor / 5);
+
+    document.getElementById('resultado').innerHTML = `
+        <p>${notas100} nota(s) de 100</p>
+        <p>${notas50} nota(s) de 50</p>
+        <p>${notas20} nota(s) de 20</p>
+        <p>${notas10} nota(s) de 10</p>
+        <p>${notas5} nota(s) de 5</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+EXERCÍCIO 5 — CRONÔMETRO
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exercício 5</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    font-family:Arial;
+}
+
+.card{
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    width:350px;
+    text-align:center;
+}
+
+button{
+    background:#10b981;
+    padding:12px;
+    border-radius:10px;
+    margin-top:15px;
+    font-weight:bold;
+    margin-right:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1 class="text-3xl font-bold mb-4">
+Cronômetro
+</h1>
+
+<h2 class="text-5xl mb-5" id="tempo">
+00:00
+</h2>
+
+<button onclick="iniciar()">
+Iniciar
+</button>
+
+<button onclick="pausar()">
+Pausar
+</button>
+
+<button onclick="resetar()">
+Resetar
+</button>
+
+</div>
+
+<script>
+
+let segundos = 0;
+let intervalo;
+
+function atualizar(){
+
+    let min = Math.floor(segundos / 60);
+    let seg = segundos % 60;
+
+    if(min < 10) min = '0' + min;
+    if(seg < 10) seg = '0' + seg;
+
+    document.getElementById('tempo').innerText = `${min}:${seg}`;
+}
+
+function iniciar(){
+
+    intervalo = setInterval(() => {
+
+        segundos++;
+        atualizar();
+
+    }, 1000);
+}
+
+function pausar(){
+
+    clearInterval(intervalo);
+}
+
+function resetar(){
+
+    clearInterval(intervalo);
+
+    segundos = 0;
+
+    atualizar();
+}
+
+</script>
+
+</body>
+</html>

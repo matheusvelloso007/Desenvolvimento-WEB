@@ -1,0 +1,464 @@
+12 CARDS DE EXERCÍCIOS JAVASCRIPT
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>12 Cards JavaScript</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Arial;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.4);
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+    color:black;
+}
+
+button{
+    background:#f59e0b;
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.resultado{
+    margin-top:15px;
+    background:#334155;
+    padding:10px;
+    border-radius:10px;
+}
+
+</style>
+</head>
+
+<body class="p-6">
+
+<h1 class="text-4xl font-bold text-center mb-10">
+12 CARDS DE EXERCÍCIOS JAVASCRIPT
+</h1>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+<!-- CARD 1 -->
+<div class="card">
+
+<h2 class="text-2xl font-bold">
+1. Par ou Ímpar
+</h2>
+
+<input type="number" id="numero1">
+
+<button onclick="parImpar()">
+Verificar
+</button>
+
+<div class="resultado" id="resultado1"></div>
+
+</div>
+
+<!-- CARD 2 -->
+<div class="card">
+
+<h2 class="text-2xl font-bold">
+2. Maior Número
+</h2>
+
+<input type="number" id="n1">
+<input type="number" id="n2">
+
+<button onclick="maiorNumero()">
+Verificar
+</button>
+
+<div class="resultado" id="resultado2"></div>
+
+</div>
+
+<!-- CARD 3 -->
+<div class="card">
+
+<h2 class="text-2xl font-bold">
+3. Classificação por Idade
+</h2>
+
+<input type="number" id="idade">
+
+<button onclick="classificarIdade()">
+Classificar
+</button>
+
+<div class="resultado" id="resultado3"></div>
+
+</div>
+
+<!-- CARD 4 -->
+<div class="card">
+
+<h2 class="text-2xl font-bold">
+4. Tabuada
+</h2>
+
+<input type="number" id="tabuada">
+
+<button onclick="mostrarTabuada()">
+Mostrar
+</button>
+
+<div class="resultado" id="resultado4"></div>
+
+</div>
+
+<!-- CARD 5 -->
+<div class="card">
+
+<h2 class="text-2xl font-bold">
+5. Sistema de Notas
+</h2>
+
+<input type="number" id="nota">
+
+<button onclick="verificarNota()">
+Verificar
+</button>
+
+<div class="resultado" id="resultado5"></div>
+
+</div>
+
+<!-- CARD 6 -->
+<div class="card">
+
+<h2 class="text-2xl font-bold">
+6. Pares de 1 a 50
+</h2>
+
+<button onclick="mostrarPares()">
+Mostrar
+</button>
+
+<div class="resultado" id="resultado6"></div>
+
+</div>
+
+<!-- CARD 7 -->
+<div class="card">
+
+<h2 class="text-2xl font-bold">
+7. Média de 5 Números
+</h2>
+
+<input type="text" id="media" placeholder="1,2,3,4,5">
+
+<button onclick="calcularMedia()">
+Calcular
+</button>
+
+<div class="resultado" id="resultado7"></div>
+
+</div>
+
+<!-- CARD 8 -->
+<div class="card">
+
+<h2 class="text-2xl font-bold">
+8. Converter Real para Dólar
+</h2>
+
+<input type="number" id="real">
+
+<button onclick="converterDolar()">
+Converter
+</button>
+
+<div class="resultado" id="resultado8"></div>
+
+</div>
+
+<!-- CARD 9 -->
+<div class="card">
+
+<h2 class="text-2xl font-bold">
+9. Números Primos
+</h2>
+
+<button onclick="mostrarPrimos()">
+Mostrar
+</button>
+
+<div class="resultado" id="resultado9"></div>
+
+</div>
+
+<!-- CARD 10 -->
+<div class="card">
+
+<h2 class="text-2xl font-bold">
+10. Contador de Vogais
+</h2>
+
+<input type="text" id="vogais">
+
+<button onclick="contarVogais()">
+Contar
+</button>
+
+<div class="resultado" id="resultado10"></div>
+
+</div>
+
+<!-- CARD 11 -->
+<div class="card">
+
+<h2 class="text-2xl font-bold">
+11. Inverter Palavra
+</h2>
+
+<input type="text" id="palavra">
+
+<button onclick="inverterPalavra()">
+Inverter
+</button>
+
+<div class="resultado" id="resultado11"></div>
+
+</div>
+
+<!-- CARD 12 -->
+<div class="card">
+
+<h2 class="text-2xl font-bold">
+12. Fibonacci
+</h2>
+
+<input type="number" id="fibonacci">
+
+<button onclick="gerarFibonacci()">
+Gerar
+</button>
+
+<div class="resultado" id="resultado12"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function parImpar(){
+
+    const numero = Number(document.getElementById('numero1').value);
+
+    document.getElementById('resultado1').innerHTML =
+        numero % 2 === 0 ? 'Número Par' : 'Número Ímpar';
+}
+
+function maiorNumero(){
+
+    const n1 = Number(document.getElementById('n1').value);
+    const n2 = Number(document.getElementById('n2').value);
+
+    document.getElementById('resultado2').innerHTML =
+        `Maior número: ${Math.max(n1, n2)}`;
+}
+
+function classificarIdade(){
+
+    const idade = Number(document.getElementById('idade').value);
+
+    let texto = '';
+
+    if(idade <= 12){
+        texto = 'Criança';
+    }
+    else if(idade <= 17){
+        texto = 'Adolescente';
+    }
+    else if(idade <= 59){
+        texto = 'Adulto';
+    }
+    else{
+        texto = 'Idoso';
+    }
+
+    document.getElementById('resultado3').innerHTML = texto;
+}
+
+function mostrarTabuada(){
+
+    const numero = Number(document.getElementById('tabuada').value);
+
+    let resultado = '';
+
+    for(let i = 1; i <= 10; i++){
+
+        resultado += `${numero} x ${i} = ${numero * i}<br>`;
+    }
+
+    document.getElementById('resultado4').innerHTML = resultado;
+}
+
+function verificarNota(){
+
+    const nota = Number(document.getElementById('nota').value);
+
+    let texto = '';
+
+    if(nota >= 7){
+        texto = 'Aprovado';
+    }
+    else if(nota >= 5){
+        texto = 'Recuperação';
+    }
+    else{
+        texto = 'Reprovado';
+    }
+
+    document.getElementById('resultado5').innerHTML = texto;
+}
+
+function mostrarPares(){
+
+    let pares = '';
+
+    for(let i = 1; i <= 50; i++){
+
+        if(i % 2 === 0){
+
+            pares += i + ' ';
+        }
+    }
+
+    document.getElementById('resultado6').innerHTML = pares;
+}
+
+function calcularMedia(){
+
+    const numeros = document.getElementById('media')
+    .value
+    .split(',')
+    .map(Number);
+
+    let soma = 0;
+
+    numeros.forEach(n => soma += n);
+
+    const media = soma / numeros.length;
+
+    document.getElementById('resultado7').innerHTML =
+        `Média: ${media.toFixed(2)}`;
+}
+
+function converterDolar(){
+
+    const real = Number(document.getElementById('real').value);
+
+    const cotacao = 5.45;
+
+    const dolar = real / cotacao;
+
+    document.getElementById('resultado8').innerHTML =
+        `US$ ${dolar.toFixed(2)}`;
+}
+
+function mostrarPrimos(){
+
+    let primos = '';
+
+    for(let n = 2; n <= 100; n++){
+
+        let primo = true;
+
+        for(let i = 2; i < n; i++){
+
+            if(n % i === 0){
+
+                primo = false;
+            }
+        }
+
+        if(primo){
+
+            primos += n + ' ';
+        }
+    }
+
+    document.getElementById('resultado9').innerHTML = primos;
+}
+
+function contarVogais(){
+
+    const texto = document.getElementById('vogais')
+    .value
+    .toLowerCase();
+
+    let contador = 0;
+
+    for(let letra of texto){
+
+        if('aeiou'.includes(letra)){
+
+            contador++;
+        }
+    }
+
+    document.getElementById('resultado10').innerHTML =
+        `Quantidade de vogais: ${contador}`;
+}
+
+function inverterPalavra(){
+
+    const palavra = document.getElementById('palavra').value;
+
+    const invertida = palavra.split('').reverse().join('');
+
+    document.getElementById('resultado11').innerHTML = invertida;
+}
+
+function gerarFibonacci(){
+
+    const limite = Number(document.getElementById('fibonacci').value);
+
+    let sequencia = [0,1];
+
+    while(true){
+
+        let proximo =
+            sequencia[sequencia.length - 1] +
+            sequencia[sequencia.length - 2];
+
+        if(proximo > limite){
+
+            break;
+        }
+
+        sequencia.push(proximo);
+    }
+
+    document.getElementById('resultado12').innerHTML =
+        sequencia.join(', ');
+}
+
+</script>
+
+</body>
+</html>

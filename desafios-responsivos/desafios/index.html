@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Desafios Responsivos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="page">
+
+  <!-- ══════════ DESAFIO 1 — MENU RESPONSIVO ══════════ -->
+  <section class="challenge-block">
+    <h2 class="challenge-title">Desafio 1 <span>MENU RESPONSIVO</span></h2>
+    <p class="challenge-sub">Navbar que muda completamente entre mobile e desktop.</p>
+
+    <div id="desafio1-demo">
+      <nav class="navbar">
+        <!-- Logo -->
+        <a href="#" class="nav-logo">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16" fill="rgba(255,255,255,0.15)" stroke="white" stroke-width="1.5"/>
+            <path d="M18 8c-5.5 0-8 4-8 8s2.5 6 5 7l1-2c-2-1-3.5-3-3.5-5 0-3.3 2.2-6 5.5-6s5.5 2.7 5.5 6c0 2-1.5 4-3.5 5l1 2c2.5-1 5-3.5 5-7 0-4-2.5-8-8-8z" fill="white"/>
+            <circle cx="18" cy="21" r="2.5" fill="white"/>
+          </svg>
+          <span class="nav-logo-text">UGB<br>FERP</span>
+        </a>
+
+        <!-- Desktop links -->
+        <ul class="nav-links">
+          <li><a href="#">Cursos</a></li>
+          <li><a href="#">Graduação</a></li>
+          <li><a href="#">Contato</a></li>
+        </ul>
+
+        <!-- Desktop CTA -->
+        <button class="btn-inscricao">Inscreva-se</button>
+
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+
+      <!-- Mobile Dropdown -->
+      <div class="mobile-menu" id="mobileMenu">
+        <ul>
+          <li><a href="#">Cursos</a></li>
+          <li><a href="#">Graduação</a></li>
+          <li><a href="#">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ DESAFIO 2 — CARD HORIZONTAL ══════════ -->
+  <section class="challenge-block">
+    <h2 class="challenge-title">Desafio 2 <span>CARD HORIZONTAL</span></h2>
+    <p class="challenge-sub">Card que muda de estrutura conforme a tela.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-img" style="background-image:url('https://picsum.photos/seed/rpg1/400/200')"></div>
+        <div class="card-body">
+          <div class="card-title">Eng. Software</div>
+          <div class="card-desc">Aqui você aprende CSS de qualidade</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img" style="background-image:url('https://picsum.photos/seed/rpg2/400/200')"></div>
+        <div class="card-body">
+          <div class="card-title">Eng. Software</div>
+          <div class="card-desc">Aqui você aprende CSS de qualidade</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img" style="background-image:url('https://picsum.photos/seed/rpg3/400/200')"></div>
+        <div class="card-body">
+          <div class="card-title">Eng. Software</div>
+          <div class="card-desc">Aqui você aprende CSS de qualidade</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img" style="background-image:url('https://picsum.photos/seed/rpg4/400/200')"></div>
+        <div class="card-body">
+          <div class="card-title">Eng. Software</div>
+          <div class="card-desc">Aqui você aprende CSS de qualidade</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ DESAFIO 3 — FORMULÁRIO RESPONSIVO ══════════ -->
+  <section class="challenge-block">
+    <h2 class="challenge-title">Desafio 3 <span>FORMULÁRIO RESPONSIVO</span></h2>
+    <p class="challenge-sub">Formulário adaptativo com grid e media query.</p>
+
+    <div class="form-wrapper">
+      <div class="form-grid">
+
+        <!-- Row 1: NOME + E-MAIL -->
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" placeholder="Digite aqui" />
+          </div>
+          <div class="form-field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="Digite aqui" />
+          </div>
+        </div>
+
+        <!-- Row 2: TELEFONE + ASSUNTO + CURSO -->
+        <div class="form-row-3">
+          <div class="form-field">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" placeholder="Digite aqui" />
+          </div>
+          <div class="form-field">
+            <label for="assunto">Assunto</label>
+            <input type="text" id="assunto" placeholder="Digite aqui" />
+          </div>
+          <div class="form-field">
+            <label for="curso">Curso</label>
+            <input type="text" id="curso" placeholder="Digite aqui" />
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div>
+          <button class="btn-submit" id="btnEnviar" type="button">Enviar</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
